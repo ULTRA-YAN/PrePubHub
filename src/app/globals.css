@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@layer base {
+  /* Dark theme (default) */
+  :root,
+  [data-theme="dark"] {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --card: #141414;
+    --card-border: #262626;
+    --accent: #7c3aed;
+    --accent-light: #a78bfa;
+    --muted: #737373;
+    --code-bg: #1a1a1a;
+    --code-text: #a3a3a3;
+  }
+
+  /* Light theme */
+  [data-theme="light"] {
+    --background: #f8f9fa;
+    --foreground: #1a1a2e;
+    --card: #ffffff;
+    --card-border: #e2e8f0;
+    --accent: #7c3aed;
+    --accent-light: #6d28d9;
+    --muted: #64748b;
+    --code-bg: #f1f5f9;
+    --code-text: #475569;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Code output area */
+.code-output {
+  background: var(--code-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--code-text);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* Copy button animation */
+.copy-btn {
+  transition: all 0.2s ease;
+}
+.copy-btn:active {
+  transform: scale(0.95);
+}
